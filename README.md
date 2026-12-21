@@ -10,7 +10,7 @@
 
 ## التنزيل
 
-[**تنزيل ملف المهارة (آخر إصدار)**](https://github.com/ayluhaidan/maayir-shariah/releases/latest/download/maayir-shariah.skill)
+[**تنزيل ملف المهارة (الإصدار ١٫٠)**](https://github.com/ayluhaidan/maayir-shariah/raw/main/maayir-shariah.skill)
 
 ## الخدمات
 
