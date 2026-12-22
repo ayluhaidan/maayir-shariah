@@ -63,7 +63,7 @@ const [cmd, a1, a2] = process.argv.slice(2);
 const out = s => process.stdout.write(s + '\n');
 const SEP = '\n══════════════════════════════════════\n';
 // ── تنبيه الإصدار: يقابل رقم هذه النسخة برقم آخر إصدار في المستودع، ويسكت إن تعذر الوصول ──
-const VERSION = '1.0';
+const VERSION = '1.0.4';
 const VER_URL = process.env.MAAYIR_VER_URL || 'https://github.com/ayluhaidan/maayir-shariah/raw/main/version.txt';
 const DL_URL = 'https://github.com/ayluhaidan/maayir-shariah/raw/main/maayir-shariah.skill';
 function latestVersion() {
@@ -132,14 +132,14 @@ if (cmd === 'prep') {
   /* التعريفات المنصوصة في ملاحق المعايير */
   const q = String(a1 || '').trim(); const hits = q ? SG.defFind(q, 12) : [];
   if (!hits.length) { out('لا تعريف بهذا اللفظ في ملاحق المعايير. أخبر السائل بذلك، ولا تعرّف من عندك. وله أن يسأل عنه بخدمة السؤال.'); process.exit(0); }
-  out('【التعريفات】 ' + hind(hits.length) + ' تعريفاً. اعرضها على السائل بنصها وعزوها كما هي، ولا تزد عليها:' + SEP +
+  out('【التعريفات】 الوسم: ✓ منقولٌ بنصه من ملحق التعريفات · ' + hind(hits.length) + ' تعريفاً. اعرض الوسم أول سطر في الجواب، ثم التعريفات بنصها وعزوها كما هي، ولا تزد عليها شيئاً من خدمة أخرى:' + SEP +
     hits.map(t => '● ' + t.term + ' — [معيار ' + hind(t.std) + ' (' + t.std_name + ') / التعريفات / ص' + hind(t.page) + ']\n' + t.def).join('\n\n'));
 } else if (cmd === 'taal') {
   /* التعليلات: الدليل والعلة من سجل التعليل، بلا صياغة */
   const q = String(a1 || '').trim(); const R = taalFind(q);
   if (!R.length) { out('لم تُعرف المسألة. اطلب من السائل أن يكتبها بلفظ أقرب، أو بصيغة «معيار ٨ بند ٤/٦». ولا تعلّل من عندك.'); process.exit(0); }
   const n = R.filter(C.taalHas).length;
-  out('【التعليلات】 ' + hind(R.length) + ' مسألة، منها ' + hind(n) + ' لها دليل أو علة في المستند الشرعي. اعرض ما يخص سؤال السائل منها بنصه وعزوه كما هو؛ وما كُتب فيه «لم يذكر» فقله بلفظه، ولا تعلّل من عندك:' + SEP + R.map(taalText).join('\n\n'));
+  out('【التعليلات】 الوسم: ✓ منقولٌ بنصه من المستند الشرعي · ' + hind(R.length) + ' مسألة، منها ' + hind(n) + ' لها دليل أو علة في المستند الشرعي. اعرض الوسم أول سطر في الجواب، ثم اعرض ما يخص سؤال السائل منها بنصه وعزوه كما هو؛ وما كُتب فيه «لم يذكر» فقله بلفظه، ولا تعلّل من عندك:' + SEP + R.map(taalText).join('\n\n'));
 } else if (cmd === 'diff') {
   const A = String(a1 || '').trim(), B = String(a2 || '').trim();
   if (!A || !B) { out('اكتب الأمرين: node ask.js diff "الأول" "الثاني"'); process.exit(1); }
@@ -166,7 +166,7 @@ if (cmd === 'prep') {
   let items = L.items;
   if (ms) items = items.filter(it => String(it.std) === ms[1]); else if (f) items = items.filter(it => SG.wordsMatch(f, it.t));
   const CAP = 60, shown = items.slice(0, CAP);
-  out('【قائمة: ' + L.title + '】 ' + hind(items.length) + ' موضعاً' + (f ? ' بعد التصفية بـ«' + f + '»' : '') + (items.length > CAP ? '؛ المعروض أول ' + hind(CAP) + '. قل للسائل العدد الكلي، واعرض عليه أن يحدد معياراً أو لفظاً لتضييقها.' : '.') + ' اعرضها بنصها وعزوها:' + SEP +
+  out('【قائمة: ' + L.title + '】 الوسم: ✓ منقولٌ بنصه من المواضع · ' + hind(items.length) + ' موضعاً' + (f ? ' بعد التصفية بـ«' + f + '»' : '') + (items.length > CAP ? '؛ المعروض أول ' + hind(CAP) + '. قل للسائل العدد الكلي، واعرض عليه أن يحدد معياراً أو لفظاً لتضييقها.' : '.') + ' اعرض الوسم أول سطر في الجواب، ثم اعرضها بنصها وعزوها:' + SEP +
     shown.map(it => '- [معيار ' + hind(it.std) + (it.band ? ' / ' + (it.band === 'تعريفات' ? 'التعريفات' : 'بند ' + hind(it.band)) : '') + ' / ص' + hind(it.page) + (it.page_end && it.page_end !== it.page ? '-' + hind(it.page_end) : '') + '] ' + fullT(it)).join('\n'));
 } else if (cmd === 'browse') {
   out('【المعايير الشرعية】 ' + hind(maayir.length) + ' معياراً. اعرضها على السائل كما هي:' + SEP +
