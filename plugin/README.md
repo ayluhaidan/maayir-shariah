@@ -32,7 +32,7 @@
 
 ## طريقة بديلة: بالملف
 
-1. [نزّل ملف المهارة (الإصدار ١٫٠)](https://github.com/ayluhaidan/maayir-shariah/raw/main/maayir-shariah.skill).
+1. [نزّل ملف المهارة (الإصدار ١٫٠٫٤)](https://github.com/ayluhaidan/maayir-shariah/raw/main/maayir-shariah.skill).
 2. ارفعه من صفحة الإضافة: [claude.ai/plugins/new/upload](https://claude.ai/plugins/new/upload).
 3. افتح محادثة جديدة واسأل كما تقدّم.
 
